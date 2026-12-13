@@ -1,0 +1,18 @@
+{
+  "name": "@collab/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WebSocket message types and validation shared by the client and server.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@collab/crdt": "0.1.0",
+    "zod": "^4.6.7"
+  }
+}
