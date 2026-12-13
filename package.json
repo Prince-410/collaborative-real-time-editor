@@ -1,0 +1,32 @@
+{
+  "name": "collab-editor",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "dev": "concurrently -k -n server,web -c blue,green \"npm run dev -w @collab/server\" \"npm run dev -w @collab/web\"",
+    "dev:cluster": "concurrently -k -n s4001,s4002,web -c blue,magenta,green \"cross-env PORT=4001 npm run dev -w @collab/server\" \"cross-env PORT=4002 npm run dev -w @collab/server\" \"cross-env VITE_SERVER_PORT=4001 npm run dev -w @collab/web\"",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p e2e",
+    "bench": "npm run bench -w @collab/crdt",
+    "e2e": "playwright test --grep-invert @screenshots",
+    "screenshots": "playwright test --grep @screenshots",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "fast-check": "^4.11.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
