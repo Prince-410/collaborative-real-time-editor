@@ -1,0 +1,25 @@
+{
+  "name": "@collab/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@collab/crdt": "0.1.0",
+    "@collab/protocol": "0.1.0",
+    "ioredis": "^6.1.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@collab/client": "0.1.0",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2"
+  }
+}
