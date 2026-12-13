@@ -1,0 +1,17 @@
+{
+  "name": "@collab/client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-agnostic sync engine: handshake, outbox, reconnection, presence.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@collab/crdt": "0.1.0",
+    "@collab/protocol": "0.1.0"
+  }
+}
